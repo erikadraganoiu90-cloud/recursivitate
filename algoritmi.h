@@ -189,7 +189,10 @@ void numaratoareDirecta(int n)
 
 
 
-//cifreInOrdine(472)=>n>0 true cifreInOrdine(47)[]                                            
+//cifreInOrdine(0)=>n>0 false                                                Ecran: 4 7 2
+//cifreInOrdine(4)=>n>0 true cifreInOrdine(0)[] cout<<4
+//cifreInOrdine(47)=>n>0 true cifreInOrdine(4)[] cout<<7
+//cifreInOrdine(472)=>n>0 true cifreInOrdine(47)[] cout<<2                                           
 void cifreInOrdine(int n)
 {
      
@@ -200,6 +203,11 @@ void cifreInOrdine(int n)
     }
 }
 
+
+//cifreInvers(0)=>n>0 false                                                  Ecran: 2 7 4
+//cifreInvers(4)=>n>0 true cout<<4 cifreInvers(0)[]
+//cifreInvers(47)=>n>0 true cout<<7 cifreInvers(4)[]
+//cifreInvers(472)=>n>0 true cout<<2 cifreInvers(47)[]
 void cifreInvers(int n)
 {
     if (n > 0)
@@ -209,6 +217,11 @@ void cifreInvers(int n)
     }
 }
 
+
+//afisareVector(v,0)=>n>0 false                                                 Ecran: 4 7 2
+//afisareVector(v,1)=>n>0 true afisareVector(v,0)[] cout<<v[0]
+//afisareVector(v,2)=>n>0 true afisareVector(v,1)[] cout<<v[1]
+//afisareVector(v,3)=>n>0 true afisareVector(v,2)[] cout<<v[2]
 void afisareVector(int v[], int n)
 {
     if (n > 0)
@@ -218,9 +231,15 @@ void afisareVector(int v[], int n)
     }
 }
 
+
+
+//sumaVector(v,0)=>n==0 true return 0                                           suma=13
+//sumaVector(v,1)=>n==0 false return sumaVector(v,0)[]+v[0] return 4
+//sumaVector(v,2)=>n==0 false return sumaVector(v,1)[]+v[1] return 11
+//sumaVector(v,3)=>n==0 false return sumaVector(v,2)[]+v[2] return 13
 int sumaVector(int v[], int n)
 {
-    //  v = { 4, 7, 2 } : sumaVector(v, 3) -> sumaVector(v, 2) + 2 -> sumaVector(v, 1) + 7 + 2 -> 0 + 4 + 7 + 2
+     
     if (n == 0)
     {
         return 0;
@@ -229,6 +248,11 @@ int sumaVector(int v[], int n)
     return sumaVector(v, n - 1) + v[n - 1];
 }
 
+
+//v={4,7,2}
+//maximVector(v,1)=>n==1 true return v[0] return 4
+//maximVector(v,2)=>n==1 false; maximVector(v,1)[] return max(4,7) return 7
+//maximVector(v,3)=>n==1 false; maximVector(v,2)[] return max(7,2) return 7
 int maximVector(int v[], int n)
 {
     if (n == 1)
@@ -245,9 +269,13 @@ int maximVector(int v[], int n)
     return maxim;
 }
 
+
+//v={2,5,9,14,20}, x=14
+//cautareBinara(v,0,4,14)=>st>dr false mij=2; v[2]<x true return cautareBinara(v,3,4,14)[]
+//cautareBinara(v,3,4,14)=>st>dr false mij=3; v[3]==x true return 3
 int cautareBinara(int v[], int st, int dr, int x)
 {
-    //  v = { 2, 5, 9, 14, 20 } , x = 14 : (0, 4) mij = 2 -> (3, 4) mij = 3 -> gasit
+    
     if (st > dr)
     {
         return -1;
@@ -266,9 +294,14 @@ int cautareBinara(int v[], int st, int dr, int x)
     return cautareBinara(v, st, mij - 1, x);
 }
 
+
+//v={1,2,3,2,1}; st=0; dr=4
+//estePalindromVector(v,0,4)=>st>=dr false; v[0]==v[4] true return estePalindromVector(v,1,3)[]
+//estePalindromVector(v,1,3)=>st>=dr false; v[1]==v[3] true return estePalindromVector(v,2,2)[]
+//estePalindromVector(v,2,2)=>st>=dr true return true
 bool estePalindromVector(int v[], int st, int dr)
 {
-    //  { 1, 2, 3, 2, 1 } : (0, 4) 1 = 1 -> (1, 3) 2 = 2 -> (2, 2) st = dr -> true
+     
     if (st >= dr)
     {
         return true;
@@ -281,9 +314,19 @@ bool estePalindromVector(int v[], int st, int dr)
     return estePalindromVector(v, st + 1, dr - 1);
 }
 
+
+
+//v={3,8,1,6}
+//maximInjumatatire(v,0,0)=>st==dr true return 3
+//maximInjumatatire(v,1,1)=>st==dr true return 8
+//maximInjumatatire(v,0,1)=>st==dr false; max(3,8) return 8
+//maximInjumatatire(v,2,2)=>st==dr true return 1
+//maximInjumatatire(v,3,3)=>st==dr true return 6
+//maximInjumatatire(v,2,3)=>st==dr false; max(1,6) return 6
+//maximInjumatatire(v,0,3)=>st==dr false; max(8,6) return 8
 int maximInjumatatire(int v[], int st, int dr)
 {
-    //  { 3, 8, 1, 6 } : (0, 3) -> max(0, 1) = 8 si max(2, 3) = 6 -> 8
+     
     if (st == dr)
     {
         return v[st];
@@ -300,6 +343,13 @@ int maximInjumatatire(int v[], int st, int dr)
     return dreapta;
 }
 
+
+//stanga={2,5}, dreapta={1,8}
+//interclaseaza(0,0,1)=>2<=1 false aux[0]=1; j++
+//interclaseaza(0,1,2)=>2<=8 true aux[1]=2; i++
+//interclaseaza(1,1,3)=>5<=8 true aux[2]=5; i++
+//interclaseaza: i>mij true aux[3]=8
+//aux={1,2,5,8}
 void interclaseaza(int v[], int aux[], int i, int j, int mij, int dr, int k)
 {
     if (i > mij && j > dr)
@@ -319,6 +369,12 @@ void interclaseaza(int v[], int aux[], int i, int j, int mij, int dr, int k)
     }
 }
 
+
+//copiaza(v,aux,0,3)=>st<=dr true v[0]=aux[0] copiaza(v,aux,1,3)[]
+//copiaza(v,aux,1,3)=>st<=dr true v[1]=aux[1] copiaza(v,aux,2,3)[]
+//copiaza(v,aux,2,3)=>st<=dr true v[2]=aux[2] copiaza(v,aux,3,3)[]
+//copiaza(v,aux,3,3)=>st<=dr true v[3]=aux[3] copiaza(v,aux,4,3)[]
+//copiaza(v,aux,4,3)=>st<=dr false
 void copiaza(int v[], int aux[], int st, int dr)
 {
     if (st <= dr)
@@ -328,9 +384,22 @@ void copiaza(int v[], int aux[], int st, int dr)
     }
 }
 
+
+//v={5,2,8,1}                                                                                        Ecran: 1 2 5 8
+//mergeSort(v,0,3)=>st>=dr false mij=1; mergeSort(v,0,1)[] mergeSort(v,2,3)[]
+//mergeSort(v,0,1)=>st>=dr false mij=0; mergeSort(v,0,0)[] mergeSort(v,1,1)[] interclaseaza[]
+//mergeSort(v,0,0)=>st>=dr true return
+//mergeSort(v,1,1)=>st>=dr true return
+//interclaseaza({5},{2})->{2,5}
+//mergeSort(v,2,3)=>st>=dr false mij=2; mergeSort(v,2,2)[] mergeSort(v,3,3)[] interclaseaza[]
+//mergeSort(v,2,2)=>st>=dr true return
+//mergeSort(v,3,3)=>st>=dr true return
+// 
+//interclaseaza({8},{1})->{1,8}
+//interclaseaza({2,5},{1,8})->{1,2,5,8}
 void mergeSort(int v[], int st, int dr)
 {
-    //  { 5, 2, 8, 1 } -> { 5, 2 } si { 8, 1 } -> { 5 } { 2 } { 8 } { 1 } -> { 2, 5 } si { 1, 8 } -> { 1, 2, 5, 8 }
+     
     if (st >= dr)
     {
         return;
@@ -345,9 +414,13 @@ void mergeSort(int v[], int st, int dr)
     copiaza(v, aux, st, dr);
 }
 
+
+//hanoi(2,'A','B','C')=>n>0 true hanoi(1,'A','C','B)[] cout<<disc 2: A->C hanoi(1,'B','A','C)[]     Ecran: disc 1: A->B; disc 2: A->C; disc 1: B->C
+//hanoi(1,'A','C','B')=>n>0 true hanoi(0,'A','B','C)[] cout<<disc 1: A->B hanoi(0,'C','A','B)[]
+//hanoi(1,'B','A','C')=>n>0 true hanoi(0,'B','C','A)[] cout<<disc 1: B->C hanoi(0,'A','B','C)[]
 void hanoi(int n, char a, char b, char c)
 {
-    //  hanoi(2, 'A', 'B', 'C') -> hanoi(1, 'A', 'C', 'B') | disc 2 : A -> C | hanoi(1, 'B', 'A', 'C')
+     
     if (n > 0)
     {
         hanoi(n - 1, a, c, b);
@@ -356,9 +429,16 @@ void hanoi(int n, char a, char b, char c)
     }
 }
 
+ 
+//main: suma=0; produs=1; sumaSiProdus(4738,suma,produs)                                          Rezultat: suma=22 produs=672
+//sumaSiProdus(4738,0,1)=>n>0 true suma=8 produs=8 sumaSiProdus(473,8,8)[]
+//sumaSiProdus(473,8,8)=>n>0 true suma=11 produs=24 sumaSiProdus(47,11,24)[]
+//sumaSiProdus(47,11,24)=>n>0 true suma=18 produs=168 sumaSiProdus(4,18,168)[]
+//sumaSiProdus(4,18,168)=>n>0 true suma=22 produs=672 sumaSiProdus(0,22,672)[]
+//sumaSiProdus(0,22,672)=>n>0 false
 void sumaSiProdus(int n, int& suma, int& produs)
 {
-    //  main porneste suma = 0 si produs = 1 ; fiecare apel le modifica pe cele ale lui main, nu o copie
+     
     if (n > 0)
     {
         suma = suma + n % 10;
@@ -367,6 +447,13 @@ void sumaSiProdus(int n, int& suma, int& produs)
     }
 }
 
+
+//main: maxim=0; maximulCifrelor(4738,maxim)                                                      Rezultat: maxim=8
+//maximulCifrelor(4738,0)=>n>0 true cifra=8 maxim=8 maximulCifrelor(473,8)[]
+//maximulCifrelor(473,8)=>n>0 true cifra=3 maxim=8 maximulCifrelor(47,8)[]
+//maximulCifrelor(47,8)=>n>0 true cifra=7 maxim=8 maximulCifrelor(4,8)[]
+//maximulCifrelor(4,8)=>n>0 true cifra=4 maxim=8 maximulCifrelor(0,8)[]
+//maximulCifrelor(0,8)=>n>0 false
 void maximulCifrelor(int n, int& maxim)
 {
     if (n > 0)
