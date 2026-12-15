@@ -3,39 +3,55 @@
 using namespace std;
 
 //10.5
-int interclasareInversiuni(int v[], int st, int mij, int dr)
+void deplaseazaDreapta(int v[], int pozitieInceput, int pozitie)
 {
-    int aux[100];
-    int i = st, j = mij + 1, k = st;
-    int numar = 0;
-
-    while (i <= mij && j <= dr)
+    if (pozitie <= pozitieInceput)
     {
-        if (v[i] <= v[j])
-            aux[k++] = v[i++];
-        else
-        {
-            aux[k++] = v[j++];
-            numar += mij - i + 1;
-        }
+        return;
     }
 
-    while (i <= mij)
-        aux[k++] = v[i++];
+    v[pozitie] = v[pozitie - 1];
 
-    while (j <= dr)
-        aux[k++] = v[j++];
+    deplaseazaDreapta(
+        v, pozitieInceput, pozitie - 1);
+}
 
-    for (int p = st; p <= dr; p++)
-        v[p] = aux[p];
+int interclasareRec(
+    int v[], int i, int mij, int j, int dr)
+{
+    if (i > mij || j > dr)
+    {
+        return 0;
+    }
 
-    return numar;
+    if (v[i] <= v[j])
+    {
+        return interclasareRec(
+            v, i + 1, mij, j, dr);
+    }
+
+    int valoare = v[j];
+    int numar = mij - i + 1;
+
+    deplaseazaDreapta(v, i, j);
+    v[i] = valoare;
+
+    return numar + interclasareRec(
+        v, i + 1, mij + 1, j + 1, dr);
+}
+
+int interclasareInversiuni(int v[], int st, int mij, int dr)
+{
+    return interclasareRec(
+        v, st, mij, mij + 1, dr);
 }
 
 int inversiuni(int v[], int st, int dr)
 {
     if (st >= dr)
+    {
         return 0;
+    }
 
     int mij = st + (dr - st) / 2;
 
