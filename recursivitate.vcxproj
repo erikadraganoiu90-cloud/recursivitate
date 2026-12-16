@@ -153,6 +153,7 @@
     <ClInclude Include="hanoi.h" />
     <ClInclude Include="oglindit.h" />
     <ClInclude Include="palindrom-vector.h" />
+    <ClInclude Include="recursiv-bucla.h" />
     <ClInclude Include="suma-maxim-vectorr.h" />
     <ClInclude Include="void-referinta.h" />
   </ItemGroup>

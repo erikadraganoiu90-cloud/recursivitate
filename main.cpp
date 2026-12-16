@@ -11,7 +11,7 @@
 # include "divide-et-impera.h"
 # include "hanoi.h"
 # include "void-referinta.h"
-
+# include "recursiv-bucla.h"
 int main()
 {
     //cout << factorial(4);
@@ -39,6 +39,10 @@ int main()
     //taieMaxima(n);
     //cout << n  ;
     //numaratoareInversa(5);
-    numaratoareDirecta(3);
+   // numaratoareDirecta(3);
+    //triunghi(0);
+    //cout << sumDivNr(6,1);
 
+    int v[100] = { 6,10,7 };
+    SumeDivizori(v, 3);
 }
